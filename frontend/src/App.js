@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import "./styles/globals.css";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
@@ -8,10 +8,20 @@ import Pricing from "./components/Pricing";
 import Testimonials from "./components/Testimonials";
 import CTA from "./components/CTA";
 import Footer from "./components/Footer";
+import { initScrollReveal } from "./utils/scrollReveal";
 
 function App() {
+  useEffect(() => {
+    // Initialize scroll reveal animations
+    const observer = initScrollReveal();
+    
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
+
   return (
-    <div className="App min-h-screen bg-[rgb(17,17,19)]">
+    <div className="App min-h-screen bg-[rgb(15,15,17)]">
       <Header />
       <main>
         <Hero />
