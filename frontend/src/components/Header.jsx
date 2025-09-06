@@ -33,22 +33,22 @@ const Header = () => {
     <header 
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         isScrolled 
-          ? 'bg-[rgba(15,15,17,0.95)] backdrop-blur-md border-b border-[rgba(255,255,255,0.08)] shadow-2xl' 
+          ? 'bg-[rgba(15,15,17,0.95)] backdrop-blur-md border-b border-white/10 shadow-2xl' 
           : 'bg-transparent'
       }`}
     >
       <nav className="container mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
-          {/* Enhanced Logo */}
+          {/* Enhanced Logo with White Theme */}
           <div className="flex items-center space-x-3 group">
             <div className="relative">
-              <div className="w-12 h-12 bg-gradient-to-br from-[var(--color-purple)] to-[var(--color-pink)] rounded-xl flex items-center justify-center transform transition-all duration-300 group-hover:scale-110 group-hover:rotate-12">
-                <span className="text-white font-bold text-xl">O</span>
+              <div className="w-12 h-12 bg-white rounded-xl flex items-center justify-center transform transition-all duration-300 group-hover:scale-110 group-hover:rotate-12">
+                <span className="text-black font-bold text-xl">O</span>
               </div>
-              <div className="absolute inset-0 bg-gradient-to-br from-[var(--color-purple)] to-[var(--color-pink)] rounded-xl opacity-0 group-hover:opacity-20 blur-lg transition-opacity duration-300"></div>
+              <div className="absolute inset-0 bg-white rounded-xl opacity-0 group-hover:opacity-20 blur-lg transition-opacity duration-300"></div>
             </div>
             <div className="flex flex-col">
-              <span className="text-2xl font-bold text-white group-hover:text-rainbow transition-colors duration-300">{companyInfo.name}</span>
+              <span className="text-2xl font-bold text-white group-hover:text-white transition-colors duration-300">{companyInfo.name}</span>
               <span className="text-sm text-[var(--text-muted)] font-medium -mt-1">{companyInfo.product}</span>
             </div>
           </div>
@@ -63,7 +63,7 @@ const Header = () => {
                 style={{ animationDelay: `${index * 0.1}s` }}
               >
                 {link.name}
-                <span className="absolute bottom-0 left-1/2 w-0 h-0.5 bg-gradient-to-r from-[var(--color-purple)] to-[var(--color-pink)] transform -translate-x-1/2 transition-all duration-300 group-hover:w-full"></span>
+                <span className="absolute bottom-0 left-1/2 w-0 h-0.5 bg-white transform -translate-x-1/2 transition-all duration-300 group-hover:w-full"></span>
               </button>
             ))}
           </div>
@@ -73,7 +73,7 @@ const Header = () => {
             <button className="btn-ghost text-sm">
               Sign In
             </button>
-            <button className="btn-primary text-sm px-6 py-3 rainbow-glow">
+            <button className="btn-primary text-sm px-6 py-3">
               Start Free Trial
             </button>
           </div>
@@ -81,7 +81,7 @@ const Header = () => {
           {/* Enhanced Mobile Menu Button */}
           <button
             onClick={toggleMenu}
-            className="md:hidden p-3 text-white hover:text-[var(--color-purple)] transition-all duration-300 rounded-lg hover:bg-[var(--bg-tertiary)] group"
+            className="md:hidden p-3 text-white hover:text-white transition-all duration-300 rounded-lg hover:bg-[var(--bg-tertiary)] group"
             aria-label="Toggle menu"
           >
             <div className="relative w-6 h-6">
@@ -97,11 +97,11 @@ const Header = () => {
           </button>
         </div>
 
-        {/* Enhanced Mobile Menu */}
+        {/* Enhanced Mobile Menu with Dark Background */}
         <div className={`md:hidden transition-all duration-500 overflow-hidden ${
           isMenuOpen ? 'max-h-screen opacity-100' : 'max-h-0 opacity-0'
         }`}>
-          <div className="mobile-nav-overlay mt-4 rounded-2xl p-6 border border-[var(--border-subtle)]">
+          <div className="mobile-nav-overlay mt-4 rounded-2xl p-6 border border-white/10 bg-[rgba(15,15,17,0.98)]">
             <div className="flex flex-col space-y-1">
               {navigationLinks.map((link, index) => (
                 <button
@@ -115,7 +115,7 @@ const Header = () => {
               ))}
               
               {/* Mobile CTA Section */}
-              <div className="pt-6 border-t border-[var(--border-subtle)] space-y-3">
+              <div className="pt-6 border-t border-white/10 space-y-3">
                 <button className="btn-ghost w-full justify-center">
                   Sign In
                 </button>
